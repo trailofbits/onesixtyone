@@ -663,13 +663,17 @@ int parse_snmp_pdu(u_char* buf, int buf_size, int* i)
     return -1;
   }
 
-  if (buf[(*i)++] != 0xa2) {
+  else if (buf[(*i)++] != 0xa2) {
     logr("Unable to decode SNMP packet: PDU type not RESPONSE (0xa2)\n");
     return -1;
   }
 
-  if (parse_asn_length(buf, buf_size, i) < 0)
+  else if (parse_asn_length(buf, buf_size, i) < 0)
     return -1;
+
+  else {
+    logr("Unable to decode SNMP packet: Cannot parse sysDescr\n");
+  }
 
   return 0;
 }
